@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dalong - One Life</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --masthead-height: 56px;
+      --sidebar-width: 230px;
+      --accent: #0092ca;
+      --text: #333;
+      --muted: #666;
+      --light: #f2f3f3;
+      --border: #ddd;
+      --white: #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Masthead ── */
+    .masthead {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: var(--masthead-height);
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+    }
+
+    .masthead__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .site-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .site-title:hover { text-decoration: none; color: var(--accent); }
+
+    /* Desktop nav */
+    .nav-list {
+      display: flex;
+      gap: 1.6rem;
+      list-style: none;
+    }
+
+    .nav-list a {
+      font-size: 0.875rem;
+      color: var(--text);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .nav-list a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Hamburger (mobile) */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      margin: 5px 0;
+      border-radius: 2px;
+      transition: 0.2s;
+    }
+
+    /* ── Layout ── */
+    .page-wrapper {
+      display: flex;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-top: var(--masthead-height);
+      min-height: 100vh;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      padding: 2rem 1rem 2rem 1.5rem;
+      position: sticky;
+      top: var(--masthead-height);
+      align-self: flex-start;
+      height: calc(100vh - var(--masthead-height));
+      overflow-y: auto;
+    }
+
+    .author-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-size: 3rem;
+    }
+
+    .author-avatar img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .author__name {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
+    .author__bio {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .author__urls-wrapper {
+      margin-top: 0.75rem;
+    }
+
+    .author__urls {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    .author__urls li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0;
+      font-size: 0.8rem;
+    }
+
+    .author__urls li a {
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .author__urls li a:hover { color: var(--accent); text-decoration: none; }
+
+    .author__urls .icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+      width: 1.2rem;
+      text-align: center;
+    }
+
+    /* ── Main content ── */
+    .page-content {
+      flex: 1;
+      min-width: 0;
+      padding: 2rem 2rem 4rem 2.5rem;
+      border-left: 1px solid var(--border);
+    }
+
+    .page-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-content p {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* ── News section ── */
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .news-list {
+      list-style: none;
+    }
+
+    .news-list li {
+      display: flex;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.875rem;
+    }
+
+    .news-date {
+      flex-shrink: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      width: 90px;
+      padding-top: 0.05rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--light);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent); }
+
+    /* ── Mobile nav overlay ── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--masthead-height);
+      right: 0; left: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      z-index: 150;
+      padding: 1rem 1.5rem;
+    }
+
+    .mobile-nav.is-open { display: block; }
+
+    .mobile-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mobile-nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-list { display: none; }
+      .nav-toggle { display: block; }
+
+      .page-wrapper { flex-direction: column; padding-top: var(--masthead-height); }
+
+      .sidebar {
+        width: 100%;
+        position: static;
+        height: auto;
+        padding: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .author-avatar { width: 80px; height: 80px; margin: 0; font-size: 2rem; }
+
+      .sidebar-meta { flex: 1; min-width: 160px; }
+
+      .author__name, .author__bio { text-align: left; }
+
+      .author__urls-wrapper { width: 100%; }
+
+      .author__urls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .page-content {
+        padding: 1.5rem 1rem 3rem;
+        border-left: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a href="#" class="site-title">Dalong</a>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#cv">CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.getElementById('mobileNav').classList.toggle('is-open')">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile nav dropdown -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#about" onclick="document.getElementById('mobileNav').classList.remove('is-open')">About</a></li>
+      <li><a href="#news" onclick="document.getElementById('mobileNav').classList.remove('is-open')">News</a></li>
+      <li><a href="#publications" onclick="document.getElementById('mobileNav').classList.remove('is-open')">Publications</a></li>
+      <li><a href="#cv" onclick="document.getElementById('mobileNav').classList.remove('is-open')">CV</a></li>
+      <li><a href="#contact" onclick="document.getElementById('mobileNav').classList.remove('is-open')">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Page wrapper -->
+  <div class="page-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="author-avatar" aria-hidden="true">🐉</div>
+      <div class="sidebar-meta">
+        <div class="author__name">Dalong</div>
+        <div class="author__bio">Explorer · Builder · Lifelong Learner</div>
+        <div class="author__urls-wrapper">
+          <ul class="author__urls">
+            <li>
+              <span class="icon">📍</span>
+              <span>Earth</span>
+            </li>
+            <li>
+              <span class="icon">🐙</span>
+              <a href="https://github.com/dalongonelife" target="_blank" rel="noopener">GitHub</a>
+            </li>
+            <li>
+              <span class="icon">✉️</span>
+              <a href="mailto:hello@dalong.dev">Email</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="page-content">
+
+      <section id="about">
+        <h1 class="page-title">About Me</h1>
+        <p>
+          Hi! I'm Dalong — an explorer, builder, and lifelong learner with a passion for technology, creativity, and making things that matter.
+        </p>
+        <p>
+          I enjoy working at the intersection of software engineering, product thinking, and open collaboration. Whether it's crafting a clean web experience, contributing to open-source, or diving deep into a new problem, I'm always curious and eager to grow.
+        </p>
+        <p>
+          When I'm not in front of a screen, you'll find me reading, exploring new places, or simply enjoying a quiet moment with a good cup of tea.
+        </p>
+      </section>
+
+      <section id="news">
+        <h2 class="section-title">News</h2>
+        <ul class="news-list">
+          <li>
+            <span class="news-date">Apr 2026</span>
+            <span>Launched this personal website 🎉</span>
+          </li>
+          <li>
+            <span class="news-date">2026</span>
+            <span>Open to interesting conversations, collaborations, and new opportunities.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="publications">
+        <h2 class="section-title">Publications &amp; Projects</h2>
+        <p style="color:#666; font-size:0.875rem;">More coming soon. In the meantime, feel free to check out my <a href="https://github.com/dalongonelife" target="_blank" rel="noopener">GitHub profile</a> for the latest work.</p>
+      </section>
+
+      <section id="cv">
+        <h2 class="section-title">CV</h2>
+        <p style="font-size:0.875rem;">Full CV available on request. Key highlights:</p>
+        <ul style="margin: 0.75rem 0 0 1.25rem; font-size:0.875rem; line-height:1.8;">
+          <li>Passionate about software engineering and open-source development</li>
+          <li>Experience in web development, cloud infrastructure, and AI/data tools</li>
+          <li>Constant learner — always picking up new skills and frameworks</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p style="font-size:0.875rem;">
+          The best way to reach me is via <a href="mailto:hello@dalong.dev">email</a> or through
+          <a href="https://github.com/dalongonelife" target="_blank" rel="noopener">GitHub</a>.
+          I'm always happy to chat about ideas, collaborations, or anything interesting.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2026 Dalong &nbsp;·&nbsp; <a href="https://github.com/dalongonelife" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+</body>
+</html>
