@@ -3,475 +3,439 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dalong | One Life</title>
+  <title>Dalong - One Life</title>
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #0f0f13;
-      --surface: #1a1a24;
-      --accent: #7c6af7;
-      --accent-light: #a89df9;
-      --text: #e8e8f0;
-      --muted: #8888a8;
-      --border: #2a2a3a;
+      --masthead-height: 56px;
+      --sidebar-width: 230px;
+      --accent: #0092ca;
+      --text: #333;
+      --muted: #666;
+      --light: #f2f3f3;
+      --border: #ddd;
+      --white: #fff;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
       color: var(--text);
-      line-height: 1.7;
+      background: var(--white);
     }
 
-    /* ── Navigation ── */
-    nav {
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Masthead ── */
+    .masthead {
       position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 2.5rem;
-      background: rgba(15, 15, 19, 0.85);
-      backdrop-filter: blur(12px);
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: var(--masthead-height);
+      background: var(--white);
       border-bottom: 1px solid var(--border);
-    }
-
-    .nav-brand {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--accent-light);
-      letter-spacing: 0.04em;
-      text-decoration: none;
-    }
-
-    .nav-links {
       display: flex;
-      gap: 2rem;
+      align-items: center;
+      padding: 0 1.5rem;
+    }
+
+    .masthead__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .site-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .site-title:hover { text-decoration: none; color: var(--accent); }
+
+    /* Desktop nav */
+    .nav-list {
+      display: flex;
+      gap: 1.6rem;
       list-style: none;
     }
 
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
+    .nav-list a {
+      font-size: 0.875rem;
       color: var(--text);
+      font-weight: 500;
+      white-space: nowrap;
     }
 
-    /* ── Hero ── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 6rem 2rem 4rem;
-      background: radial-gradient(ellipse 80% 60% at 50% 0%, #1e1640 0%, var(--bg) 70%);
-    }
+    .nav-list a:hover { color: var(--accent); text-decoration: none; }
 
-    .hero-tag {
-      display: inline-block;
-      background: rgba(124, 106, 247, 0.15);
-      color: var(--accent-light);
-      border: 1px solid rgba(124, 106, 247, 0.3);
-      border-radius: 999px;
-      padding: 0.3rem 1rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.8rem, 8vw, 5.5rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 1.2rem;
-      background: linear-gradient(135deg, #fff 30%, var(--accent-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero p {
-      max-width: 540px;
-      color: var(--muted);
-      font-size: 1.1rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .btn {
-      padding: 0.75rem 1.8rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
+    /* Hamburger (mobile) */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
       cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      padding: 0.25rem;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      opacity: 0.9;
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      margin: 5px 0;
+      border-radius: 2px;
+      transition: 0.2s;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 4px 20px rgba(124, 106, 247, 0.4);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: transparent;
-    }
-
-    /* ── Section commons ── */
-    section {
-      padding: 6rem 2rem;
-    }
-
-    .container {
-      max-width: 960px;
+    /* ── Layout ── */
+    .page-wrapper {
+      display: flex;
+      max-width: 1280px;
       margin: 0 auto;
+      padding-top: var(--masthead-height);
+      min-height: 100vh;
     }
 
-    .section-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.6rem;
+    /* ── Sidebar ── */
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      padding: 2rem 1rem 2rem 1.5rem;
+      position: sticky;
+      top: var(--masthead-height);
+      align-self: flex-start;
+      height: calc(100vh - var(--masthead-height));
+      overflow-y: auto;
     }
 
-    .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      max-width: 520px;
-      margin-bottom: 3rem;
-    }
-
-    /* ── About ── */
-    #about {
-      background: var(--surface);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .about-avatar {
-      width: 200px;
-      height: 200px;
+    .author-avatar {
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), #c084fc);
+      overflow: hidden;
+      margin: 0 auto 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 5rem;
-      margin: 0 auto;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-size: 3rem;
     }
 
-    .about-text p {
+    .author-avatar img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .author__name {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
+    .author__bio {
+      text-align: center;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    /* ── Skills ── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .skill-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-    }
-
-    .skill-icon {
-      font-size: 2rem;
       margin-bottom: 0.75rem;
+      line-height: 1.4;
     }
 
-    .skill-card h3 {
-      font-size: 1rem;
-      margin-bottom: 0.4rem;
+    .author__urls-wrapper {
+      margin-top: 0.75rem;
     }
 
-    .skill-card p {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .author__urls {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
     }
 
-    /* ── Projects ── */
-    #projects {
-      background: var(--surface);
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-    }
-
-    .project-card h3 {
-      margin-bottom: 0.5rem;
-      font-size: 1.05rem;
-    }
-
-    .project-card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .tag {
-      display: inline-block;
-      background: rgba(124, 106, 247, 0.12);
-      color: var(--accent-light);
-      border-radius: 4px;
-      padding: 0.2rem 0.6rem;
-      font-size: 0.75rem;
-      margin-right: 0.4rem;
-      margin-bottom: 0.4rem;
-    }
-
-    /* ── Contact ── */
-    .contact-grid {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .contact-link {
+    .author__urls li {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 1.25rem;
-      text-decoration: none;
+      gap: 0.5rem;
+      padding: 0.3rem 0;
+      font-size: 0.8rem;
+    }
+
+    .author__urls li a {
       color: var(--text);
-      font-size: 0.9rem;
-      transition: border-color 0.2s, transform 0.15s;
+      word-break: break-all;
     }
 
-    .contact-link:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
+    .author__urls li a:hover { color: var(--accent); text-decoration: none; }
+
+    .author__urls .icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+      width: 1.2rem;
+      text-align: center;
     }
 
-    .contact-link span:first-child {
+    /* ── Main content ── */
+    .page-content {
+      flex: 1;
+      min-width: 0;
+      padding: 2rem 2rem 4rem 2.5rem;
+      border-left: 1px solid var(--border);
+    }
+
+    .page-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-content p {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* ── News section ── */
+    .section-title {
       font-size: 1.2rem;
+      font-weight: 700;
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .news-list {
+      list-style: none;
+    }
+
+    .news-list li {
+      display: flex;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.875rem;
+    }
+
+    .news-date {
+      flex-shrink: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      width: 90px;
+      padding-top: 0.05rem;
     }
 
     /* ── Footer ── */
     footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--muted);
-      font-size: 0.85rem;
+      background: var(--light);
       border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent); }
+
+    /* ── Mobile nav overlay ── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--masthead-height);
+      right: 0; left: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      z-index: 150;
+      padding: 1rem 1.5rem;
+    }
+
+    .mobile-nav.is-open { display: block; }
+
+    .mobile-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mobile-nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
     }
 
     /* ── Responsive ── */
-    @media (max-width: 640px) {
-      nav {
-        padding: 1rem 1.25rem;
+    @media (max-width: 768px) {
+      .nav-list { display: none; }
+      .nav-toggle { display: block; }
+
+      .page-wrapper { flex-direction: column; padding-top: var(--masthead-height); }
+
+      .sidebar {
+        width: 100%;
+        position: static;
+        height: auto;
+        padding: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
       }
 
-      .nav-links {
-        gap: 1.2rem;
+      .author-avatar { width: 80px; height: 80px; margin: 0; font-size: 2rem; }
+
+      .sidebar-meta { flex: 1; min-width: 160px; }
+
+      .author__name, .author__bio { text-align: left; }
+
+      .author__urls-wrapper { width: 100%; }
+
+      .author__urls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border);
       }
 
-      .about-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
+      .page-content {
+        padding: 1.5rem 1rem 3rem;
+        border-left: none;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav>
-    <a href="#" class="nav-brand">dalong</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a href="#" class="site-title">Dalong</a>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#cv">CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.getElementById('mobileNav').classList.toggle('is-open')">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile nav dropdown -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#about" onclick="document.getElementById('mobileNav').classList.remove('is-open')">About</a></li>
+      <li><a href="#news" onclick="document.getElementById('mobileNav').classList.remove('is-open')">News</a></li>
+      <li><a href="#publications" onclick="document.getElementById('mobileNav').classList.remove('is-open')">Publications</a></li>
+      <li><a href="#cv" onclick="document.getElementById('mobileNav').classList.remove('is-open')">CV</a></li>
+      <li><a href="#contact" onclick="document.getElementById('mobileNav').classList.remove('is-open')">Contact</a></li>
     </ul>
-  </nav>
+  </div>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-tag">One Life · One Journey</div>
-    <h1>Hi, I'm Dalong</h1>
-    <p>Explorer, builder, and lifelong learner. Turning ideas into experiences, one project at a time.</p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="#contact" class="btn btn-outline">Get in Touch</a>
-    </div>
-  </section>
+  <!-- Page wrapper -->
+  <div class="page-wrapper">
 
-  <!-- About -->
-  <section id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-avatar" aria-hidden="true">🐉</div>
-        <div class="about-text">
-          <p class="section-label">About Me</p>
-          <h2 class="section-title">A little about Dalong</h2>
-          <p>I'm passionate about technology and creativity. I love building things that make life better, exploring new ideas, and connecting with curious people around the world.</p>
-          <p>When I'm not coding, you'll find me reading, travelling, or simply enjoying a quiet moment with a good cup of tea.</p>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="author-avatar" aria-hidden="true">🐉</div>
+      <div class="sidebar-meta">
+        <div class="author__name">Dalong</div>
+        <div class="author__bio">Explorer · Builder · Lifelong Learner</div>
+        <div class="author__urls-wrapper">
+          <ul class="author__urls">
+            <li>
+              <span class="icon">📍</span>
+              <span>Earth</span>
+            </li>
+            <li>
+              <span class="icon">🐙</span>
+              <a href="https://github.com/dalongonelife" target="_blank" rel="noopener">GitHub</a>
+            </li>
+            <li>
+              <span class="icon">✉️</span>
+              <a href="mailto:hello@dalong.dev">Email</a>
+            </li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </aside>
 
-  <!-- Skills -->
-  <section id="skills">
-    <div class="container">
-      <p class="section-label">What I Do</p>
-      <h2 class="section-title">Skills &amp; Interests</h2>
-      <p class="section-sub">A few areas I enjoy working in and learning about.</p>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-icon">💻</div>
-          <h3>Web Development</h3>
-          <p>Building fast, accessible, and beautiful web experiences.</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon">📱</div>
-          <h3>Mobile Apps</h3>
-          <p>Crafting intuitive apps that work seamlessly on any device.</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon">🤖</div>
-          <h3>AI &amp; Data</h3>
-          <p>Exploring machine learning and making data-driven decisions.</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon">🎨</div>
-          <h3>Design</h3>
-          <p>Combining aesthetics with functionality for great user experiences.</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon">☁️</div>
-          <h3>Cloud &amp; DevOps</h3>
-          <p>Deploying scalable systems with modern infrastructure tools.</p>
-        </div>
-        <div class="skill-card">
-          <div class="skill-icon">🌏</div>
-          <h3>Open Source</h3>
-          <p>Contributing to the community and sharing knowledge freely.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- Main content -->
+    <main class="page-content">
 
-  <!-- Projects -->
-  <section id="projects">
-    <div class="container">
-      <p class="section-label">Portfolio</p>
-      <h2 class="section-title">Projects</h2>
-      <p class="section-sub">A selection of things I've built or am currently working on.</p>
-      <div class="projects-grid">
-        <div class="project-card">
-          <h3>Personal Website</h3>
-          <p>This very site — a clean, minimal space to share who I am and what I build.</p>
-          <span class="tag">HTML</span><span class="tag">CSS</span>
-        </div>
-        <div class="project-card">
-          <h3>Coming Soon</h3>
-          <p>More projects are in the works. Stay tuned for updates!</p>
-          <span class="tag">In Progress</span>
-        </div>
-        <div class="project-card">
-          <h3>Open Source</h3>
-          <p>Contributing to tools and libraries that developers rely on every day.</p>
-          <span class="tag">Community</span><span class="tag">GitHub</span>
-        </div>
-      </div>
-    </div>
-  </section>
+      <section id="about">
+        <h1 class="page-title">About Me</h1>
+        <p>
+          Hi! I'm Dalong — an explorer, builder, and lifelong learner with a passion for technology, creativity, and making things that matter.
+        </p>
+        <p>
+          I enjoy working at the intersection of software engineering, product thinking, and open collaboration. Whether it's crafting a clean web experience, contributing to open-source, or diving deep into a new problem, I'm always curious and eager to grow.
+        </p>
+        <p>
+          When I'm not in front of a screen, you'll find me reading, exploring new places, or simply enjoying a quiet moment with a good cup of tea.
+        </p>
+      </section>
 
-  <!-- Contact -->
-  <section id="contact">
-    <div class="container">
-      <p class="section-label">Say Hello</p>
-      <h2 class="section-title">Get in Touch</h2>
-      <p class="section-sub">I'm always open to interesting conversations and collaborations.</p>
-      <div class="contact-grid">
-        <a href="https://github.com/dalongonelife" class="contact-link" target="_blank" rel="noopener">
-          <span>🐙</span><span>GitHub</span>
-        </a>
-        <a href="mailto:hello@dalong.dev" class="contact-link">
-          <span>✉️</span><span>Email</span>
-        </a>
-      </div>
-    </div>
-  </section>
+      <section id="news">
+        <h2 class="section-title">News</h2>
+        <ul class="news-list">
+          <li>
+            <span class="news-date">Apr 2026</span>
+            <span>Launched this personal website 🎉</span>
+          </li>
+          <li>
+            <span class="news-date">2026</span>
+            <span>Open to interesting conversations, collaborations, and new opportunities.</span>
+          </li>
+        </ul>
+      </section>
 
-  <!-- Footer -->
+      <section id="publications">
+        <h2 class="section-title">Publications &amp; Projects</h2>
+        <p style="color:#666; font-size:0.875rem;">More coming soon. In the meantime, feel free to check out my <a href="https://github.com/dalongonelife" target="_blank" rel="noopener">GitHub profile</a> for the latest work.</p>
+      </section>
+
+      <section id="cv">
+        <h2 class="section-title">CV</h2>
+        <p style="font-size:0.875rem;">Full CV available on request. Key highlights:</p>
+        <ul style="margin: 0.75rem 0 0 1.25rem; font-size:0.875rem; line-height:1.8;">
+          <li>Passionate about software engineering and open-source development</li>
+          <li>Experience in web development, cloud infrastructure, and AI/data tools</li>
+          <li>Constant learner — always picking up new skills and frameworks</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p style="font-size:0.875rem;">
+          The best way to reach me is via <a href="mailto:hello@dalong.dev">email</a> or through
+          <a href="https://github.com/dalongonelife" target="_blank" rel="noopener">GitHub</a>.
+          I'm always happy to chat about ideas, collaborations, or anything interesting.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
   <footer>
-    <p>© 2026 Dalong · One Life · Built with ❤️</p>
+    <p>© 2026 Dalong &nbsp;·&nbsp; <a href="https://github.com/dalongonelife" target="_blank" rel="noopener">GitHub</a></p>
   </footer>
 
 </body>
